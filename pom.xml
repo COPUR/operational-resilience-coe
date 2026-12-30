@@ -11,7 +11,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.copur</groupId>
+    <groupId>org.opresilience</groupId>
     <artifactId>operational-resilience-coe</artifactId>
     <version>1.0.0</version>
     <name>Operational Resilience CoE</name>

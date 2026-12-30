@@ -5,8 +5,8 @@ A standalone, vendor- and orchestrator-agnostic agentive service and CLI that sc
 ## Governance & Documentation
 
 - [Charter & RACI Matrix](docs/charter-and-raci.md)
-- [Dependency Feature-Adoption Gate](docs/dependencies/feature-adoption.md)
-- [BDD Gherkin Specification](features/coe_core_contract_mvp.feature)
+- [Dependency Feature-Adoption Gate](docs/adoption/feature-adoption.md)
+- [BDD Gherkin Specifications](features/)
 
 ## Published Contract (`v1.0.0`)
 

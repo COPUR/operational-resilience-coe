@@ -10,7 +10,7 @@ Operate an independent, vendor- and orchestrator-agnostic Center of Excellence t
 2. **Contract-first governance:** Every checklist, finding payload, and OpenAPI endpoint is versioned under SemVer (`v1.0.0`) with SHA-256 digests recorded in `contracts/v1.0.0/manifest.json`.
 3. **Provider-agnostic AI architecture:** The review engine delegates model invocations through Spring AI's `ChatClient` abstraction (`ReviewLlmGateway`). Default configuration targets Gemini via environment variables (`GOOGLE_GENAI_API_KEY` / `GEMINI_API_KEY`) and is never hard-wired to a single vendor or model.
 4. **Strict repository isolation:** Zero build, test, or runtime dependencies on sibling or external repositories; zero git submodules; enforced continuously by CI.
-5. **Free-only, visibility-safe CI:** Standard GitHub-hosted `ubuntu-latest` for public repositories; free self-hosted runners (`["self-hosted","linux","copur-free"]`) if made private.
+5. **Free-only, visibility-safe CI:** Standard GitHub-hosted `ubuntu-latest` for public repositories; free self-hosted runners (`["self-hosted","linux","private-free"]`) if made private.
 
 ### Scope of Feature Set 1 (MVP v1.0.0)
 - Machine-readable resilience checklist (`COE-RES-01` through `COE-RES-05`) validated against `checklist.schema.json`.
