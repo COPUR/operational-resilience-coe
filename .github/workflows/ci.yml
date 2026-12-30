@@ -1,0 +1,67 @@
+name: CoE CI
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene-and-isolation:
+    name: Hygiene and Cross-Repo Dependency Check
+    runs-on: ${{ github.event.repository.private && fromJSON('["self-hosted","linux","copur-free"]') || 'ubuntu-latest' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Enforce zero git submodules
+        run: |
+          if [ -f .gitmodules ]; then
+            echo "ERROR: .gitmodules is forbidden; this repository must stay self-contained."
+            exit 1
+          fi
+
+      - name: Enforce zero cross-repo hard dependencies
+        run: |
+          set -euo pipefail
+          # Scan non-documentation files for hard cross-repo references
+          TARGETS=$(git ls-files | grep -vE '^(README\.md|docs/|\.github/workflows/ci\.yml)$' || true)
+          if [ -n "$TARGETS" ]; then
+            if echo "$TARGETS" | xargs grep -nE '(chief-orchestrator|golden-principles|\.\./\.\./)' 2>/dev/null; then
+              echo "ERROR: Hard cross-repo reference detected outside documentation."
+              exit 1
+            fi
+          fi
+          echo "Cross-repo isolation check passed."
+
+  java-build-and-test:
+    name: Java 25 Build, BDD & Coverage
+    runs-on: ${{ github.event.repository.private && fromJSON('["self-hosted","linux","copur-free"]') || 'ubuntu-latest' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check for Maven build descriptor
+        id: build_check
+        run: |
+          if [ -f pom.xml ]; then
+            echo "has_maven=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_maven=false" >> "$GITHUB_OUTPUT"
+            echo "Bootstrap scaffold mode: pom.xml not yet introduced."
+          fi
+
+      - name: Set up Java 25 LTS
+        if: steps.build_check.outputs.has_maven == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Run unit, Cucumber BDD tests, and JaCoCo coverage gate
+        if: steps.build_check.outputs.has_maven == 'true'
+        run: mvn -B verify
