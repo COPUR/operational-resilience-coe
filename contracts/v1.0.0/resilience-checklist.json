@@ -1,0 +1,47 @@
+{
+  "contractVersion": "1.0.0",
+  "reviewer": "resilience",
+  "axis": "Operational Excellence, Resilience & Reliability",
+  "items": [
+    {
+      "id": "COE-RES-01",
+      "axis": "Operational Excellence, Resilience & Reliability",
+      "title": "Bounded retries with exponential backoff and jitter",
+      "description": "Every outbound call retry loop must have an explicit maximum attempt bound and backoff policy to prevent retry storms.",
+      "defaultSeverity": "HIGH",
+      "patternHint": "while (true)|unbounded retry|retry forever"
+    },
+    {
+      "id": "COE-RES-02",
+      "axis": "Operational Excellence, Resilience & Reliability",
+      "title": "Explicit network and I/O timeouts",
+      "description": "Outbound HTTP, RPC, and database calls must configure connect and read timeouts to avoid thread exhaustion.",
+      "defaultSeverity": "HIGH",
+      "patternHint": "httpClient.send|RestTemplate|WebClient|without timeout"
+    },
+    {
+      "id": "COE-RES-03",
+      "axis": "Exception Handling",
+      "title": "No swallowed exceptions in catch blocks",
+      "description": "Caught exceptions must be logged with redacted context, rethrown, or mapped to a typed domain failure.",
+      "defaultSeverity": "HIGH",
+      "patternHint": "catch (Exception|catch (Throwable|// ignore"
+    },
+    {
+      "id": "COE-RES-04",
+      "axis": "Performance & Scale",
+      "title": "Avoid blocking Thread.sleep on request paths",
+      "description": "Use non-blocking schedulers, bounded backoff, or explicit deadline waits instead of blocking Thread.sleep calls.",
+      "defaultSeverity": "MEDIUM",
+      "patternHint": "Thread.sleep"
+    },
+    {
+      "id": "COE-RES-05",
+      "axis": "Operational Excellence, Resilience & Reliability",
+      "title": "Idempotency and graceful degradation baseline",
+      "description": "Mutations and external calls should document idempotency keys, circuit breaking, or fallback behaviour as a small iterative improvement.",
+      "defaultSeverity": "INFO",
+      "patternHint": "baseline"
+    }
+  ]
+}

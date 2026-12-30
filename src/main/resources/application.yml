@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: operational-resilience-coe
+  ai:
+    model:
+      chat: ${COE_AI_CHAT_PROVIDER:google-genai}
+    google:
+      genai:
+        api-key: ${GOOGLE_GENAI_API_KEY:${GEMINI_API_KEY:}}
+        chat:
+          options:
+            model: ${COE_AI_MODEL:gemini-2.5-flash}
+
+coe:
+  contract-version: 1.0.0
+  default-reviewer: resilience
+  provider:
+    name: ${COE_PROVIDER_NAME:gemini}
+    model: ${COE_AI_MODEL:gemini-2.5-flash}
+  max-diff-chars: 200000
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html

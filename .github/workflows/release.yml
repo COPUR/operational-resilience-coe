@@ -1,0 +1,43 @@
+name: SemVer Contract Release
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'SemVer tag to verify and package (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release-contract:
+    name: Build, Verify Digests & Publish SemVer Contract
+    runs-on: ${{ github.event.repository.private && fromJSON('["self-hosted","linux","private-free"]') || 'ubuntu-latest' }}
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Java 25 LTS
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Build, run BDD/unit tests, and enforce JaCoCo >= 85%
+        run: mvn -B verify
+
+      - name: Verify contract manifest digests and publish release idempotently
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/publish-contract-release.sh .

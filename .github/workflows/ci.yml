@@ -12,7 +12,7 @@ permissions:
 jobs:
   hygiene-and-isolation:
     name: Hygiene and Cross-Repo Dependency Check
-    runs-on: ${{ github.event.repository.private && fromJSON('["self-hosted","linux","copur-free"]') || 'ubuntu-latest' }}
+    runs-on: ${{ github.event.repository.private && fromJSON('["self-hosted","linux","private-free"]') || 'ubuntu-latest' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -37,9 +37,12 @@ jobs:
           fi
           echo "Cross-repo isolation check passed."
 
+      - name: Enforce anonymity outside allowed repository URLs
+        run: bash scripts/check-anonymity.sh
+
   java-build-and-test:
     name: Java 25 Build, BDD & Coverage
-    runs-on: ${{ github.event.repository.private && fromJSON('["self-hosted","linux","copur-free"]') || 'ubuntu-latest' }}
+    runs-on: ${{ github.event.repository.private && fromJSON('["self-hosted","linux","private-free"]') || 'ubuntu-latest' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

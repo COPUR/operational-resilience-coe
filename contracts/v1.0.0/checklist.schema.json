@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coe.local/contracts/v1.0.0/checklist.schema.json",
+  "title": "Operational Resilience CoE Checklist v1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "reviewer", "axis", "items"],
+  "properties": {
+    "contractVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "axis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "axis", "title", "description", "defaultSeverity", "patternHint"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^COE-[A-Z]+-[0-9]{2}$" },
+          "axis": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 3 },
+          "description": { "type": "string", "minLength": 5 },
+          "defaultSeverity": { "type": "string", "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"] },
+          "patternHint": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

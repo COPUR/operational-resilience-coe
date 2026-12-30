@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coe.local/contracts/v1.0.0/findings.schema.json",
+  "title": "Operational Resilience CoE Findings v1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "reviewer",
+    "prId",
+    "provider",
+    "model",
+    "summary",
+    "iterativeImprovement",
+    "generatedAt",
+    "findings"
+  ],
+  "properties": {
+    "contractVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "iterativeImprovement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "findings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "ruleId",
+          "axis",
+          "severity",
+          "title",
+          "location",
+          "recommendation",
+          "iterativeImprovement"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "ruleId": { "type": "string", "pattern": "^COE-[A-Z]+-[0-9]{2}$" },
+          "axis": { "type": "string", "minLength": 1 },
+          "severity": { "type": "string", "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"] },
+          "title": { "type": "string", "minLength": 3 },
+          "location": { "type": "string", "minLength": 1 },
+          "recommendation": { "type": "string", "minLength": 5 },
+          "iterativeImprovement": { "type": "string", "minLength": 5 }
+        }
+      }
+    }
+  }
+}

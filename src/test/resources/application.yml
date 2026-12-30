@@ -1,0 +1,13 @@
+spring:
+  ai:
+    model:
+      chat: none
+  main:
+    banner-mode: off
+coe:
+  contract-version: 1.0.0
+  default-reviewer: resilience
+  provider:
+    name: gemini
+    model: gemini-2.5-flash
+  max-diff-chars: 200000
