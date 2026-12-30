@@ -1,0 +1,26 @@
+{
+  "contractVersion": "1.0.0",
+  "tag": "v1.0.0",
+  "artifacts": [
+    {
+      "path": "contracts/v1.0.0/checklist.schema.json",
+      "mediaType": "application/schema+json",
+      "sha256": "5c34b45d077da287eac1c56c3f205225b40939599d11945477843b87786c0cdd"
+    },
+    {
+      "path": "contracts/v1.0.0/findings.schema.json",
+      "mediaType": "application/schema+json",
+      "sha256": "76112323ad0806debbeb7c4fa97406eb80c47ebf331461ffe2e65eefc11dc2c2"
+    },
+    {
+      "path": "contracts/v1.0.0/resilience-checklist.json",
+      "mediaType": "application/json",
+      "sha256": "0a66b940943117ffd0e157305b88db93cbf19743c8e897be1fd58d6de8d41842"
+    },
+    {
+      "path": "contracts/v1.0.0/openapi.yaml",
+      "mediaType": "application/yaml",
+      "sha256": "aeb38e110ab1b383b51c6a18a64c06b6c0ce212f79d2a5dfa8df45ad50394cc6"
+    }
+  ]
+}

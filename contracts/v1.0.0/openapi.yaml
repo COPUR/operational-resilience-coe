@@ -1,0 +1,76 @@
+openapi: 3.1.0
+info:
+  title: Operational Resilience CoE API
+  version: 1.0.0
+  description: Standalone, provider-agnostic Pull Request resilience review API governed by semver contract v1.0.0.
+paths:
+  /api/v1/reviews:
+    post:
+      operationId: createReview
+      summary: Review a Pull Request diff with the selected CoE reviewer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewRequest'
+      responses:
+        '200':
+          description: Schema-valid findings report for contract v1.0.0
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewReport'
+        '400':
+          description: Invalid or empty PR diff or unsupported reviewer role
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+  /api/v1/contracts/1.0.0:
+    get:
+      operationId: getContractManifest
+      summary: Fetch contract v1.0.0 manifest and artifact SHA-256 digests
+      responses:
+        '200':
+          description: Contract manifest
+  /api/v1/contracts/1.0.0/checklist:
+    get:
+      operationId: getResilienceChecklist
+      summary: Fetch machine-readable resilience checklist for contract v1.0.0
+      responses:
+        '200':
+          description: Resilience checklist
+components:
+  schemas:
+    ReviewRequest:
+      type: object
+      required: [prId, diff]
+      properties:
+        prId: { type: string }
+        diff: { type: string }
+        reviewerRole: { type: string, default: resilience }
+        repository: { type: string }
+    ReviewReport:
+      type: object
+      required: [contractVersion, reviewer, prId, provider, model, summary, iterativeImprovement, generatedAt, findings]
+      properties:
+        contractVersion: { type: string, const: '1.0.0' }
+        reviewer: { type: string }
+        prId: { type: string }
+        provider: { type: string }
+        model: { type: string }
+        summary: { type: string }
+        iterativeImprovement: { type: string }
+        generatedAt: { type: string, format: date-time }
+        findings:
+          type: array
+          items:
+            type: object
+    ProblemDetail:
+      type: object
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
